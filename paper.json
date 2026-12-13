@@ -1,0 +1,28 @@
+{
+  "title": "Calibrated Refinement Can Lower Revenue and Welfare at Every Pure Equilibrium",
+  "status": "preprint",
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "zenodoDoi": "10.5281/zenodo.25156454",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "MIT",
+  "problemSources": [
+    {
+      "label": "Badanidiyuru, ICML 2026, Appendix C, question 5 (p. 18)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/badanidiyuru26a/badanidiyuru26a.pdf#page=18"
+    },
+    {
+      "label": "Source paper in PMLR",
+      "url": "https://proceedings.mlr.press/v306/badanidiyuru26a.html"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the explicit all-selection pure-equilibrium comparison against all real unilateral multipliers, and the general finite-K welfare lower bound. The paper proves the parameter families, minimality, sharpness and nonattainment.",
+  "aiDisclosure": "AI systems were used extensively for research, writing, formalization, exact checks and review."
+}
