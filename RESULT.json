@@ -1,0 +1,22 @@
+{
+  "status": "SOLVED",
+  "scope": "Badanidiyuru, ICML 2026, Appendix C item 5, p. 18: stronger characterizations under exact pure-equilibrium selection for first-price MAX-CPA with unrestricted nonnegative multipliers and a common priority order. This is not a universal existence theorem or a claim about mixed equilibria.",
+  "headline": "Calibrated refinement can strictly reduce revenue and welfare for every pair of pure equilibria, even with three advertisers and three users.",
+  "theorems": [
+    "Both markets admit a pure equilibrium. All pooled equilibria have revenue at least 13/21 and welfare 1; the unique fine equilibrium has revenue 10/21 and welfare 19/21.",
+    "Three advertisers and three fine clusters are each necessary for a simultaneous strict loss under all selections.",
+    "With three fine clusters the revenue ratio can approach zero uniformly over pure-equilibrium choices.",
+    "With K fine clusters a pure equilibrium retains at least 1-((K-1)/K)^K of optimal welfare. This is also the infimum for strictly positive values for each K >= 2."
+  ],
+  "lean_scope": "Three-user existence, fine uniqueness, metrics and all-selection comparison; universal finite-K welfare lower bound against any assignment, including every copied coarse allocation.",
+  "paper_only": "Minimality, parametric families, asymptotic revenue collapse, sharpness, strict nonattainment, source interpretation.",
+  "lean_files": [
+    "lean/Market.lean", "lean/Last.lean", "lean/Positions.lean", "lean/Anchors.lean", "lean/Selection.lean",
+    "lean/Tangent.lean", "lean/Envelope.lean", "lean/Thresholds.lean", "lean/Floor.lean", "lean/Uniform.lean", "lean/Audit.lean"
+  ],
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "declarations_checked": 48,
+  "verification": "Direct Lean compilation, exact rational checks, independent mathematical and computational review of the proofs. See verification/REPLAY.md.",
+  "verify_cmd": "sha256sum -c SHA256SUMS && python3 -B verification/model.py && python3 -B verification/all_profiles.py && python3 -B verification/floor.py && cd lean && lake exe cache get && lake build && lake env lean -DwarningAsError=true Audit.lean"
+}

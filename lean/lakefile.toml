@@ -1,0 +1,15 @@
+name = "calibrated_pacing"
+version = "1.0.0"
+defaultTargets = ["CalibratedPacing"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "CalibratedPacing"
+roots = ["Market", "Last", "Positions", "Anchors", "Selection", "Tangent", "Envelope", "Thresholds", "Floor", "Uniform", "Audit"]

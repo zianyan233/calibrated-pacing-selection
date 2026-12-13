@@ -1,0 +1,6 @@
+Three users: Rcoarse(min), Rfine, Wfine = 13/21 10/21 19/21
+Revenue-collapse family: 105 exact cases
+Sharp welfare sequence: 69 exact cases
+Exact all-profile projection: cases, polyhedra tested, feasible cells, excluded failures = 6 1609 96 288
+Three-user example: (267, 16, 56)
+Weighted breakpoint tests: 1022 partitions, 5103 breakpoints, 30 geometric equalities

@@ -1,0 +1,14 @@
+{
+  "title": "Calibrated Refinement Can Lower Revenue and Welfare at Every Pure Equilibrium",
+  "creators": [
+    {"name": "Wang, Yuanhongde", "orcid": "0009-0002-0915-1481"}
+  ],
+  "description": "<p>A three-advertiser, three-user calibrated first-price market has pure equilibria before and after refinement, yet any choice of fine equilibrium yields lower revenue and welfare than any choice of coarse equilibrium. Under a common priority order these two dimensions are minimal. With three fine clusters the revenue ratio can tend to zero uniformly over selections. With K fine clusters every fine pure equilibrium retains at least 1 - ((K - 1)/K)^K of the optimum welfare, a sharp infimum for strictly positive values when K is at least two.</p><p>Independent preprint addressing Appendix C, question 5 of Badanidiyuru (ICML 2026); not a conference publication. Includes the manuscript, Lean 4 proofs of the explicit comparison and general welfare lower bound, and exact rational verification programs. The parameter families, minimality and sharpness arguments are in the paper. AI assistance was used extensively in development, writing, formalization and checking.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": ["first-price auctions", "autobidding", "equilibrium selection", "calibration", "price of anarchy", "Lean 4"]
+}

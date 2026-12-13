@@ -1,0 +1,401 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Calibrated Refinement Can Lower Revenue and Welfare at Every Pure Equilibrium},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{%
+  \unskip\nobreak\hfill$\square$\par}
+\newcommand{\Opt}{\operatorname{OPT}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Calibrated Refinement Can Lower Revenue\\[2pt]and Welfare at Every Pure Equilibrium\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}
+\end{center}
+\begin{abstract}
+In a first-price auction each advertiser selects a single nonnegative
+multiplier on calibrated values. Can equilibrium selection prevent a
+loss when a prediction model is refined? We give a three-advertiser,
+three-user instance in which both markets have pure equilibria, yet
+every fine equilibrium earns strictly less revenue and welfare than every
+coarse equilibrium. These dimensions are minimal under a common priority
+order. With three fine clusters, the revenue ratio can approach zero
+uniformly over equilibrium selection. By contrast, with $K$ fine clusters,
+every fine pure equilibrium retains at least $1-((K-1)/K)^K$ of the
+welfare of any coarse allocation. This guarantee is sharp for each $K$,
+even as an infimum for strictly positive values and only three bidders.
+\end{abstract}
+
+\section{Question, conventions and comparison}
+In Appendix~C, item~5, p.~18, Badanidiyuru~\cite{b} asks:
+\begin{quote}
+\textquotedblleft Equilibrium selection---can stronger equilibrium-based characterizations
+be obtained for first-price auctions with MAX-CPA bidders, where pure
+equilibria and selection can be delicate?\textquotedblright
+\end{quote}
+Theorem~5.13 of~\cite{b} uses designated feasible profiles, not a proof of
+equilibrium on both sides (see also Remark~3.8, Assumption~4.10 and
+Appendix~B.4). Here the comparisons are between exact pure Nash equilibria
+(PNE) in the unbudgeted, single-slot setting. We make the quantifier over
+selection explicit. Every example has a PNE on both sides. Comparisons
+across all markets are conditional on the equilibria being compared
+existing; we do not assert general existence or address mixed strategies.
+
+A population of finitely many users has the uniform distribution. Each
+model is a partition. The fine partition refines the coarse one, and
+values within a cluster are calibrated means. On a cluster $j$ of mass
+$w_j>0$, let $V_{ij}$ be advertiser $i$'s expected gross value per user
+(the per-conversion value times the mean conversion probability). Bidder
+$i$ chooses one real $\mu_i\ge0$ and bids $\mu_i V_{ij}$ in \emph{every}
+cluster. The highest bidder wins and pays its bid. Ties go to the lowest
+index in one global order, with no deletion of zero-value bidders. This
+is the MAX-CPA convention of Definitions 4.2, 4.3 and 4.5 in~\cite{b}.
+The examples take per-conversion values and click probabilities equal to
+one; all conversion probabilities will be in $(0,1]$.
+
+Write $v_{ij}=w_jV_{ij}$, $v_i(S)=\sum_{j\in S}v_{ij}$ and
+$P_j=\max_i\mu_i v_{ij}$. Scaling by cluster mass preserves the winner
+and ties. If $i$ wins $S_i$, its utility is $(1-\mu_i)v_i(S_i)$.
+Revenue is $\sum_j P_j$ and welfare is $\sum_i v_i(S_i)$, per user.
+These are true expected quantities since the winner is constant within
+each cluster. Calibration means a parent's mass-weighted value is the
+sum of its children's. A PNE allows no profitable unilateral change
+of the single multiplier. In particular a losing bidder can overbid;
+one must not truncate the strategy space at one.
+
+\begin{theorem}\label{thm:example}
+There is a calibrated refinement from one cluster to three singletons
+with three bidders, such that all coarse PNE have welfare $1$ and
+revenue at least $13/21$, whereas the unique fine PNE has welfare
+$19/21$ and revenue $10/21$. A strict decrease of both quantities
+for every pair of PNE is impossible with fewer than three bidders or
+fewer than three fine clusters.
+\end{theorem}
+
+\begin{theorem}\label{thm:ratio}
+With three bidders and three fine clusters the fine-to-coarse revenue
+ratio can tend to zero uniformly over PNE choices, while welfare
+strictly decreases. For $K\ge1$ fine clusters, every fine PNE instead
+satisfies
+\[
+ W_{\rm fine}\ \ge\ c_K\Opt_{\rm fine}\ \ge\ c_K W_{\rm coarse},
+ \qquad c_K=1-\left(\frac{K-1}{K}\right)^K,
+\]
+where $\Opt_{\rm fine}=\sum_j\max_i v_{ij}$ and the coarse allocation
+is arbitrary. For each fixed $K\ge2$ the factor is an infimum, not a
+minimum, for positive values, even comparing to pooling with three
+bidders and allowing the best fine selection.
+\end{theorem}
+
+\paragraph{Prior work.}
+Filos-Ratsikas, Kokkalis and Latifian~\cite{f}, Section~4, obtain the
+limiting welfare fraction $1-1/e$ in pacing auctions. After weighting
+by cluster masses the single-partition game is closely related. Their
+Section~2 restricts multipliers to $[0,1]$ and resolves ties among
+positive-value bidders. In their Claims~4.3--4.4 the big bidder is first,
+and each contested item has a dedicated pair of rivals. Allowing losing
+overbids does not remove their welfare example: were the big bidder to win
+a contested item below the rivals' value, a rival could strictly outbid
+at a multiplier below one. At the resulting price floors the big bidder
+prefers the free items. Pooling such a market therefore already implies a
+welfare loss. But in their displayed fine PNE the revenue sums the rival
+values across contested items, while the minimum pooled revenue only
+needs to cover the largest individual rival value. This does not force a
+strict joint loss for all selections. Our comparisons concern that joint
+loss, revenue collapse and the exact finite-$K$ guarantee, not novelty of
+the limiting constant, of inefficient pure equilibria, or of welfare
+loss with few bidders alone.
+
+\section{Two obstructions to forced loss}\label{sec:min}
+A bidder of multiplier one obtains utility zero. Hence every bidder has
+nonnegative utility at a PNE, and a winner of positive value has
+multiplier at most one. Moreover, if a bidder has zero utility, then
+$P_j\ge v_{ij}$ for every $j$: otherwise a multiplier strictly between
+$P_j/v_{ij}$ and one would give positive utility.
+
+A bidder who wins only at strict gaps and has positive awarded value can
+lower its multiplier slightly while retaining every win. There are only
+finitely many bids, and a strict winner's bid is positive. This improves
+its utility. Thus with at least two bidders the last in priority can
+never win in a PNE: it cannot win a zero-price tie either. With just two
+bidders the first therefore wins everything in both markets, and calibration
+keeps welfare unchanged. One bidder is immediate.
+
+\begin{lemma}\label{lem:two}
+With two fine clusters and one pooled cluster, if both markets admit
+PNE, some fine PNE earns at least as much as some pooled PNE.
+\end{lemma}
+\begin{proof}
+We may assume at least two bidders, since a lone bidder pays zero at a PNE.
+Let $T_i=v_{i1}+v_{i2}$ and let $S$ be the second largest total, counting
+ties. In any pooled PNE, the winner's value covers the price $p$, which
+covers every losing value. In particular the winner has maximum value and
+$p\ge S$. The minimum $S$ is attained. If $S=0$, all losers have zero
+bids and the winner could shade any positive price. If $S>0$, multiply
+every multiplier by $S/p$. The same bidder wins at $S$, no loser can
+profitably win, and any cheaper bid retaining the win would rescale to
+a profitable deviation at the original PNE.
+
+In a fine PNE with a common winner, the zero-utility observation bounds
+every other $T_i$ by total revenue, as required. Otherwise each bidder
+holds at most one cluster. Both prices cannot vanish: at all zero bids
+the same bidder would win twice. Let $y$ be the largest multiplier of a
+winner with positive awarded value, so $0<y\le1$. Scale \emph{all}
+multipliers by $t=1/y$. The allocation is unchanged, and all incumbent
+utilities are still nonnegative.
+
+For a bidder initially using $\mu$ and winning $A$, a deviation to $d$
+after scaling wins precisely the set $B$ won by deviating to $d/t$ before
+scaling. If $\Delta,\Delta'$ denote incumbent utility minus deviation
+utility before and after scaling, respectively, then
+\[
+ \Delta'=t\Delta+(t-1)\big(v_i(B)-v_i(A)\big).
+\]
+For $d\ge t\mu$ the bidder cannot lose a win, so $\Delta'\ge0$. For
+$d<t\mu$, $B\subseteq A$ and $|A|\le1$. Either $B=A$, when
+$\Delta'=t\Delta\ge0$, or $B$ is empty and cannot improve utility.
+Thus the scaled profile is a PNE. A positive-value winner now bids at
+multiplier one; at most one bidder has positive utility. All other
+$T_i$ are bounded by total revenue, proving the result.
+\end{proof}
+Coincident partitions admit the same selection twice. The argument
+in Lemma~\ref{lem:two} uses unrestricted multipliers as well as global
+priority: the scaling is not a capped-bid argument.
+
+\section{A family with pinned equilibrium prices}\label{sec:family}
+For $K\ge2$, take rational cumulative masses
+$0=F_0<F_1<\cdots<F_K=1$, write $w_j=F_j-F_{j-1}$ and $q=F_1$.
+Realize these weights by integer replication of identical users.
+Let $0<a<1$ and
+\begin{equation}\label{eq:cond}
+ p_j=1-\frac{(1-a)q}{F_j},\qquad
+ p_K<b<1,\qquad q(1-a/p_K)>1-p_K/b .
+\end{equation}
+Thus $p_1=a$ and the prices strictly increase. Write
+$M=\sum_{2\le j<K}w_jp_j$ and $H=w_Kp_K$. Set
+$\ell=b-(1-b)H/M$ when $K\ge3$, and $\ell=b$ when $K=2$.
+Require also $\ell p_2/b>a$.
+The three per-user gross value rows, in priority order, are
+\[
+\begin{array}{c|ccc}
+ &1 & 2\le j<K & K\\ \hline
+ A&1&1&1\\
+ B&a&p_j/b&p_K/b\\
+ C&a&\ell p_j/b&p_K
+\end{array}
+\]
+with the middle column absent for $K=2$. Every entry is positive and
+at most one. The two opposing rows are nondecreasing, and $B$ dominates
+$C$ weakly everywhere and strictly on the last cluster.
+
+\begin{proposition}\label{prop:family}
+All pooled PNE have welfare $1$, with minimum revenue $qa+(M+H)/b$.
+At the fine partition $(a,b,1)$ is a PNE. For $K\ge3$ it is unique.
+For $K=2$ the fine PNE are exactly $(az,bz,z)$ with $1\le z\le1/b$.
+All fine PNE have welfare $q+(M+H)/b$.
+\end{proposition}
+\begin{proof}
+Pooling gives $A$ the highest total; the next highest is $B$'s.
+That second total is a lower bound on the payment, attained with $A$
+bidding it and the two others using multiplier one.
+
+At $(a,b,1)$, $A$ faces per-user thresholds $p_j$ and wins just the first
+block. Every prefix endpoint gives $F_j(1-p_j)=q(1-a)$, and no intermediate
+bid is better. Bidder $B$ cannot profitably take the first block. On the
+others it faces exactly the multiplier thresholds $\ell$ on all middle
+blocks and $b$ on the last, winning ties against $C$. The two nonempty
+options, where both exist, give equal utility since
+$(1-\ell)M=(1-b)(M+H)$. Bidder $C$ faces prices at least its values.
+Thus this is an exact PNE.
+
+Now let $(x,y,z)$ be any fine PNE. Bidder $C$ wins nothing. If $A$ won
+nothing, then $B$ would win everything without overpaying, contradicting
+the zero-utility price floors for $A$. If $B$ won nothing, all prices
+per user would equal $x$, with $p_K/b\le x\le1$. In particular
+$y\le b/p_K$ and $z\le1/p_K$ by the last block. Bidder $A$ could secure
+the first block at $a/p_K$, earning at least $q(1-a/p_K)>1-p_K/b$,
+strictly better. Thus both win, and $A$ wins the first by monotonicity
+of the opposing rows.
+
+Bidder $B$ needs a winning tie with $C$ since it loses ties to $A$.
+Hence $y=\ell z$ or $y=bz$. In the former case with $\ell<b$, $C$
+strictly beats $B$ on the last block (a winning tie entails $y>0$).
+Then $A$ would take the last block, hence all blocks. Thus $y=bz$ and
+$B$ takes the last at $zp_K$. This price covers $C$'s value, so
+$1\le z\le1/b$.
+
+Bidder $A$ now faces $zp_j$. The endpoint utility
+\[
+ F_j(1-zp_j)=zq(1-a)+(1-z)F_j
+\]
+is strictly greatest at $j=1$ for $z>1$, and the first threshold $za$
+is below one. At $z=1$, any nonempty optimal prefix requires its exact
+endpoint price. If $A$ took a nonfirst block, $B$ would tie on it at
+multiplier $b<1$. Raising $b$ sufficiently little wins that block too,
+retains every win and gives a strictly positive limiting utility gain.
+Thus $A$ takes only the first and $x=za$. The rest go to $B$, proving
+the welfare formula.
+
+For $K\ge3$, $B$ may deviate to $\ell z$ to take exactly the middle
+blocks. Its utility gain multiplied by $b$ is
+\[
+ (1-\ell z)M-(1-bz)(M+H)=(z-1)H.
+\]
+Hence $z=1$. For $K=2$, conversely each indicated triple is a PNE:
+$A$ prefers the first weakly, $B$ cannot take the first profitably and
+pays the lowest multiplier $bz$ securing the last, and $C$ cannot earn
+positive utility. This proves the characterization.
+\end{proof}
+
+For $K\ge3$ the fine revenue $qa+M+H$ is strictly below the minimum
+pooled revenue. For $K=2$ the endpoint $z=1/b$ instead gives fine revenue
+exceeding that minimum by $qa(1/b-1)$. This distinction is essential for
+the quantifier over all selections.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:example}]
+Use equal masses, $a=1/7$, $b=3/4$, so that $p_2=4/7$, $p_3=5/7$ and
+$\ell=7/16$. In~\eqref{eq:cond} the strict inequality reads
+$4/15>1/21$, and $\ell p_2/b=1/3>1/7$. Multiplying the value rows by
+$21$ gives
+\[
+ \begin{pmatrix}21&21&21\\3&16&20\\3&7&15\end{pmatrix}.
+\]
+In these units the fine prices are $(3,12,15)$ with winners $(A,B,B)$.
+Total payments are $30$ versus at least $39$ when pooled, and gross
+values are $57$ versus $63$. Divide by $63$ for per-user quantities.
+Section~\ref{sec:min} proves minimality.
+\end{proof}
+
+\section{Revenue collapse and the finite welfare bound}
+\paragraph{Revenue.}
+For rational $0<r\le1/4$, take $K=3$, $F=(1-r,1-r^3,1)$,
+$a=r^3$ and $b=2r$. Then $p_2=r$, $p_3=r+r^3-r^4<2r$.
+The left side of the strict inequality in~\eqref{eq:cond} exceeds
+$(1-r)(1-r^2)>1/2$ while the right side is below $1/2$.
+Also $M=r^2(1-r^2)$ and $H<2r^4$, so
+$\ell>2r-2r^2/(1-r^2)>r$. Thus $\ell p_2/b>r/2>a$.
+By Proposition~\ref{prop:family}, pooled revenue is at least $r/2$
+because both nonfirst values of $B$ are at least $1/2$. Fine revenue
+is less than $r^3+2r^2$ since the nonfirst mass is $r$. The ratio is
+less than $9r/2$, and welfare strictly decreases because the two
+nonfirst values of $B$ are below one.
+
+\paragraph{Welfare.}
+Fix a fine PNE and assign each block to a welfare-optimal bidder, breaking
+ties arbitrarily. For one bidder with positive assigned value $T$,
+discard its zero-value assigned blocks. Sort its remaining $d\le K$
+blocks by nondecreasing ratio $r_j=P_j/v_{ij}$. Write $f_j$ for their
+cumulative gross value divided by $T$ ($f_0=0$, $f_d=1$), and $u$ for
+the bidder's \emph{actual equilibrium utility} divided by $T$.
+If $r_j<1$, a multiplier strictly above $r_j$ and below one secures the
+first $j$ blocks, since it strictly beats even the old winning bids.
+Extra wins have nonnegative margin. Taking a right limit gives
+$u\ge(1-r_j)f_j$, also true when $r_j\ge1$. No favorable tie is assumed.
+
+Consequently this bidder's normalized utility plus the normalized
+revenue on its assigned blocks is at least
+\[
+ g(u)=u+\sum_{j=1}^d(f_j-f_{j-1})\max\{0,1-u/f_j\}.
+\]
+If $u\ge1$ this suffices. On $[0,1]$ the minimum occurs at zero or a
+breakpoint $f_l$ by piecewise affinity. We have $g(0)=1$ and
+\[
+ 1-g(f_l)=f_l\sum_{j>l}(1-f_{j-1}/f_j).
+\]
+Take the $d-l$ ratios $f_{j-1}/f_j$ for $j>l$, append $K-1-(d-l)$
+ones and one last number $\sum_{j>l}(1-f_{j-1}/f_j)$. These $K$
+nonnegative numbers sum to $K-1$ and have product $1-g(f_l)$. The
+arithmetic-geometric mean inequality yields $g(u)\ge c_K$.
+Multiplying by $T$ and summing over bidders counts each price at most
+once. The omitted prices and utilities are nonnegative, and welfare
+equals total utility plus revenue. Finally any coarse allocation can be
+copied to the children without changing total gross value. This proves
+both inequalities of Theorem~\ref{thm:ratio}, including the zero-optimum
+case and $K=1$.
+
+\paragraph{Sharpness at each finite size.}
+Fix $K\ge2$, put $t=(K-1)/K$, $F_j=t^{K-j}$ for $1\le j\le K$,
+$a=\varepsilon^2$ and $b=1-\varepsilon$ for positive rationals
+$\varepsilon\to0$. Then $p_K\to1-q<1$ and $p_K<b$ eventually.
+The strict inequality in~\eqref{eq:cond} is equivalent to
+\[
+ p_K(1/b-1)>qa(1/p_K-1).
+\]
+After division by $\varepsilon$ the left side tends to $1-q>0$ and
+the right side to zero. For $K\ge3$ the quantity $M$ has a positive
+limit, so $\ell\to1$; for $K=2$ this follows from $\ell=b$.
+Since $p_2$ has positive limit, all conditions hold eventually.
+Every fine PNE then has welfare tending to
+\[
+ q+\sum_{j>1}w_j(1-q/F_j)
+ =1-q(K-1)(1-t)=1-t^K ,
+\]
+while pooled welfare is one.
+
+To see why equality is not attained with strictly positive values,
+equality in the charging argument requires equality at a minimizing
+breakpoint for each bidder with positive assigned value. A padding
+one precludes equality in the arithmetic-geometric mean inequality,
+since its common factor must be $t<1$. Thus $d=K$ and $l=1$.
+This is the only possible minimizing breakpoint, so piecewise affinity
+forces $u=f_1$. Tightness of the first price bound gives $P_1=0$,
+whereas the second must be positive because $f_2>f_1$. The first price
+would force every multiplier to vanish, a contradiction. This completes
+Theorem~\ref{thm:ratio}.
+
+\section{Verification and limits}
+The accompanying Lean~4 development proves the three-user comparison
+directly, without assuming the parametric family. The theorems
+\texttt{Pacing.fine\_unique} and \texttt{Pacing.every\_selection}
+cover existence on both sides, the unique fine profile and the strict
+inequalities for every coarse and fine pair. The first bidder's fine
+variable is its bid in the integer units of the displayed matrix;
+pooled variables are total bids in the same units. These are bijective
+rescalings of nonnegative multipliers.
+
+Theorems \texttt{Pacing.welfare\_floor} and
+\texttt{Pacing.UniformPNE.coarser} give the finite-$K$ welfare guarantee
+against any comparator and against copied coarse assignments. The
+formal proof uses an algebraic tangent inequality on integer powers
+and induction on ordered prefixes in place of the breakpoint argument.
+The parametric family, asymptotic limits, minimality, nonattainment and
+interpretation of the source model are mathematical proofs in this
+paper, not additional Lean claims. Exact rational test programs check
+winner patterns, strict deviation conditions and finite members of the
+two families. These checks do not substitute for proofs on all real bids.
+
+\paragraph{Disclosure.}
+This is an independent preprint, not a publication of the source
+conference. AI assistance was used extensively in developing, writing,
+formalizing and checking the arguments and programs.
+
+\begin{thebibliography}{9}
+\bibitem{b}
+A.~Badanidiyuru.
+\href{https://proceedings.mlr.press/v306/badanidiyuru26a.html}{Model
+Monotonicity in Autobidding Auctions: When Do Better Predictions Lead to
+Better Outcomes?} \emph{ICML}, PMLR 306, 4802--4819, 2026.
+
+\bibitem{f}
+A.~Filos-Ratsikas, C.~Kokkalis and M.~Latifian.
+\href{https://arxiv.org/abs/2609.34515}{Nash Equilibria in Auctions
+with Pacing Strategies: Complexity and Inefficiency}.
+arXiv:2609.34515, 2026, to appear at WINE.
+\end{thebibliography}
+\end{document}
